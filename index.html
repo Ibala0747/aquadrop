@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR water supply</title>
+    <link rel="icon" type="image/jpeg" href="icon.jpg">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div id="app">
+        <!-- Auth View -->
+        <main id="auth-view" class="view active">
+            <div class="glass-panel auth-panel">
+                <div style="display: flex; justify-content: flex-end; width: 100%; margin-bottom: 5px;">
+                    <div class="lang-toggle-container">
+                        <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                        <span style="color: var(--glass-border);">|</span>
+                        <button type="button" class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">தமிழ்</button>
+                    </div>
+                </div>
+                <div class="brand" style="flex-direction: column; gap: 10px;">
+                    <img src="icon.jpg" alt="Logo"
+                        style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
+                    <h1 data-i18n="app_title">MR water supply</h1>
+                </div>
+                <p class="subtitle" data-i18n="subtitle">Premium Water Can Delivery</p>
+
+                <div class="role-selector">
+                    <button class="role-btn active" data-role="customer" data-i18n="customer">Customer</button>
+                    <button class="role-btn" data-role="owner" data-i18n="owner">Owner</button>
+                </div>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" placeholder="Username" data-i18n-placeholder="username" required>
+                    </div>
+                    <div class="input-group" id="mobile-group" style="display: none;">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="mobile" placeholder="Mobile Number" data-i18n-placeholder="mobile_number" pattern="[0-9]{10}">
+                    </div>
+                    <div class="input-group" id="address-group" style="display: none;">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <textarea id="address" placeholder="Delivery Address" data-i18n-placeholder="delivery_address"></textarea>
+                    </div>
+                    <div class="input-group" id="owner-key-group" style="display: none;">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="owner-key" placeholder="Owner Registration Key" data-i18n-placeholder="owner_key">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" data-i18n-placeholder="password" required>
+                    </div>
+                    <button type="submit" class="btn primary-btn" id="auth-submit" data-i18n="login">Login</button>
+                    <p class="auth-switch">Don't have an account? <span id="switch-auth-mode">Register</span></p>
+                </form>
+            </div>
+        </main>
+
+        <!-- Customer View -->
+        <main id="customer-view" class="view">
+            <header class="app-header glass-panel">
+                <div class="brand">
+                    <img id="customer-logo-profile" src="icon.jpg" alt="Logo"
+                        style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); cursor: pointer;"
+                        title="View Profile">
+                    <h2 data-i18n="app_title">MR water supply</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="lang-toggle-container">
+                        <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                        <span style="color: var(--glass-border);">|</span>
+                        <button type="button" class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">தமிழ்</button>
+                    </div>
+                    <button class="nav-btn logout-btn" title="Logout"><i
+                            class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </header>
+
+            <div class="app-content">
+                <section id="shop-section" class="tab-content active">
+                    <div id="welcome-message" style="margin-bottom: 20px; font-size: 1.25rem; font-weight: 700; color: var(--text-main); font-family: 'Outfit';"></div>
+                    <div class="products-container">
+                        <h3 data-i18n="available_products">Available Products</h3>
+                        <div class="product-grid" id="product-list">
+                            <!-- Products to be injected by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <section id="cart-section" class="tab-content">
+                    <div class="cart-container">
+                        <h3><span data-i18n="your_cart">Your Cart</span> <i class="fa-solid fa-cart-shopping"></i></h3>
+                        <div class="cart-items" id="cart-items">
+                            <!-- Cart items to be injected by JS -->
+                        </div>
+                        <div class="cart-summary">
+                            <div class="checkout-form">
+                                <div class="input-group" style="margin-bottom: 10px;">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <input type="text" id="delivery-address" placeholder="Delivery Address" data-i18n-placeholder="delivery_address"
+                                        required>
+                                </div>
+                                <div class="payment-methods">
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment_method" value="cod" checked>
+                                        <i class="fa-solid fa-money-bill-wave"></i> <span data-i18n="cash_on_delivery">Cash on Delivery</span>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment_method" value="qr">
+                                        <i class="fa-solid fa-qrcode"></i> <span data-i18n="qr_payment">QR Payment</span>
+                                    </label>
+                                </div>
+                                <div id="qr-code-display"
+                                    style="display: none; text-align: center; margin-bottom: 15px;">
+                                    <img id="upi-qr-image" src="qr.jpeg" alt="QR Code"
+                                        style="border-radius: 10px; border: 2px solid var(--primary); padding: 5px; background: white; max-width: 200px;">
+                                    <p
+                                        style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; margin-bottom: 10px;">
+                                        <span data-i18n="scan_to_pay">Scan to pay</span> <span id="qr-amount"></span></p>
+                                    <a href="#" id="click-to-pay-btn" class="btn primary-btn"
+                                        style="display: inline-block; text-decoration: none; padding: 10px 20px; font-size: 1rem;">
+                                        <i class="fa-solid fa-mobile-screen"></i> <span data-i18n="click_to_pay">Click to Pay</span>
+                                    </a>
+                                </div>
+                                <div class="empty-cans-indicator" style="margin-top: 15px; margin-bottom: 15px;">
+                                    <label class="checkbox-option" style="display: flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.25); padding: 10px 14px; border-radius: 10px; cursor: pointer; border: 1px solid var(--glass-border); transition: all 0.3s ease;">
+                                        <input type="checkbox" id="has-empty-cans" style="accent-color: var(--primary); transform: scale(1.1); margin-right: 4px;">
+                                        <i class="fa-solid fa-recycle" style="color: var(--primary); font-size: 1.1rem;"></i> 
+                                        <span data-i18n="empty_cans_return" style="font-size: 0.9rem;">I have empty cans to return</span>
+                                    </label>
+                                    <div id="empty-cans-qty-container" style="display: none; margin-top: 10px; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.15); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--glass-border);">
+                                        <span data-i18n="empty_cans_count" style="font-size: 0.85rem; color: var(--text-muted);">Empty Cans Count:</span>
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <button type="button" class="qty-btn" id="empty-cans-minus" style="width:24px; height:24px; border-radius:4px; font-size: 0.9rem;">-</button>
+                                            <span id="empty-cans-count" style="font-weight: 700; min-width: 15px; text-align: center;">1</span>
+                                            <button type="button" class="qty-btn" id="empty-cans-plus" style="width:24px; height:24px; border-radius:4px; font-size: 0.9rem;">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="total-row">
+                                <span data-i18n="total">Total</span>
+                                <span id="cart-total">₹0</span>
+                            </div>
+                            <button id="checkout-btn" class="btn primary-btn" data-i18n="checkout" disabled>Checkout</button>
+                        </div>
+                        <div class="support-card" style="margin-top: 25px;">
+                            <p><i class="fa-solid fa-headset" style="color: var(--primary); margin-right: 6px;"></i><span data-i18n="need_help">Need Help? Customer Care</span></p>
+                            <div style="display: flex; justify-content: center; gap: 15px;">
+                                <a href="tel:+919025751128"><i class="fa-solid fa-phone"></i> +91 9025751128</a>
+                                <a href="tel:+919585968397"><i class="fa-solid fa-phone"></i> +91 9585968397</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="history-section" class="tab-content">
+                    <div class="glass-panel w-full">
+                        <h3 data-i18n="order_history">Order History</h3>
+                        <div class="orders-list" id="customer-orders">
+                            <!-- Orders injected by JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Customer Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-btn active" data-target="shop">
+                    <i class="fa-solid fa-store"></i>
+                    <span data-i18n="shop">Shop</span>
+                </button>
+                <button class="nav-btn" data-target="cart">
+                    <div class="cart-icon-wrapper">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-badge" id="cart-badge">0</span>
+                    </div>
+                    <span data-i18n="cart">Cart</span>
+                </button>
+                <button class="nav-btn" data-target="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span data-i18n="history">History</span>
+                </button>
+            </nav>
+
+        </main>
+
+        <!-- Owner View -->
+        <main id="owner-view" class="view">
+            <header class="app-header glass-panel">
+                <div class="brand">
+                    <img src="icon.jpg" alt="Logo"
+                        style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+                    <h2><span data-i18n="app_title">MR water supply</span> <span class="badge" data-i18n="admin_badge"
+                            style="font-size:0.6rem; vertical-align:middle; background:var(--primary); color:#000; padding:2px 6px; border-radius:10px;">Admin</span>
+                    </h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="lang-toggle-container">
+                        <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                        <span style="color: var(--glass-border);">|</span>
+                        <button type="button" class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">தமிழ்</button>
+                    </div>
+                    <button class="nav-btn" id="owner-profile-btn" title="Profile" style="font-size: 1.2rem; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </button>
+                    <button class="nav-btn logout-btn" title="Logout"><i
+                            class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </header>
+
+            <div class="app-content">
+                <!-- Tab 1: Orders -->
+                <section id="owner-orders-section" class="tab-content active">
+                    <div class="dashboard-panel">
+                        <div id="owner-welcome-message" style="margin-bottom: 20px; font-size: 1.25rem; font-weight: 700; color: var(--text-main); font-family: 'Outfit';"></div>
+                        <h3 data-i18n="incoming_orders">Incoming Orders</h3>
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <span class="stat-label" data-i18n="pending">Pending</span>
+                                <span class="stat-value text-warning" id="stat-pending">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label" data-i18n="delivered">Delivered</span>
+                                <span class="stat-value text-success" id="stat-delivered">0</span>
+                            </div>
+                        </div>
+                        <div class="orders-list admin-orders" id="owner-orders">
+                            <!-- Owner orders injected by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 2: Products -->
+                <section id="owner-products-section" class="tab-content">
+                    <div class="products-panel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 data-i18n="manage_products">Manage Products</h3>
+                            <button id="add-product-btn" class="btn primary-btn" style="width: auto; padding: 8px 16px; font-size: 0.9rem; border-radius: 8px;">
+                                <i class="fa-solid fa-plus"></i> <span data-i18n="add_can">Add Can</span>
+                            </button>
+                        </div>
+                        <div class="owner-products-list" id="owner-products-list">
+                            <!-- Products injected by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 3: Users -->
+                <section id="owner-users-section" class="tab-content">
+                    <div class="users-panel">
+                        <h3 data-i18n="registered_users">Registered Users</h3>
+                        <div class="owner-users-list" id="owner-users-list">
+                            <!-- Users injected by JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Owner Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-btn active" data-target="owner-orders">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span data-i18n="orders">Orders</span>
+                </button>
+                <button class="nav-btn" data-target="owner-products">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span data-i18n="products">Products</span>
+                </button>
+                <button class="nav-btn" data-target="owner-users">
+                    <i class="fa-solid fa-users"></i>
+                    <span data-i18n="users">Users</span>
+                </button>
+            </nav>
+        </main>
+    </div>
+
+    <!-- Product Edit Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h3 id="modal-title" data-i18n="edit_product">Edit Product</h3>
+            <form id="product-form">
+                <input type="hidden" id="edit-product-id">
+                <div class="input-group">
+                    <i class="fa-solid fa-tag"></i>
+                    <input type="text" id="edit-product-name" placeholder="Product Name" data-i18n-placeholder="product_name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    <input type="number" id="edit-product-price" placeholder="Price (₹)" data-i18n-placeholder="price" min="0" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-indian-rupee-sign" style="opacity: 0.5;"></i>
+                    <input type="number" id="edit-product-original-price" placeholder="Original Price (₹) (Optional)" data-i18n-placeholder="original_price" min="0">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-image"></i>
+                    <input type="url" id="edit-product-image" placeholder="Image URL (Optional)" data-i18n-placeholder="image_url">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button type="button" id="close-modal-btn" class="btn" style="background: rgba(255,255,255,0.08); color: white;" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn primary-btn" data-i18n="save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Edit Modal -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h3 data-i18n="edit_user_account">Edit User Account</h3>
+            <form id="user-edit-form">
+                <input type="hidden" id="edit-user-username">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="edit-user-display-name" disabled style="opacity: 0.7;">
+                </div>
+                <div class="input-group" id="edit-user-mobile-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="edit-user-mobile" placeholder="Mobile Number" data-i18n-placeholder="mobile_number" pattern="[0-9]{10}">
+                </div>
+                <div class="input-group" id="edit-user-address-group" style="display: none;">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <textarea id="edit-user-address" placeholder="Delivery Address" data-i18n-placeholder="delivery_address"></textarea>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="edit-user-password" placeholder="New Password" data-i18n-placeholder="new_password" required>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button type="button" id="close-user-modal-btn" class="btn" style="background: rgba(255,255,255,0.08); color: white;" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn primary-btn" data-i18n="save_changes">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h3 data-i18n="profile_details">Profile Details</h3>
+            <form id="profile-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="profile-username" disabled style="opacity: 0.7; background: rgba(0,0,0,0.15);">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="profile-mobile" placeholder="Mobile Number" data-i18n-placeholder="mobile_number" pattern="[0-9]{10}" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <textarea id="profile-address" placeholder="Delivery Address" data-i18n-placeholder="delivery_address" required></textarea>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="profile-password" placeholder="Password" data-i18n-placeholder="password" required>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button type="button" id="close-profile-modal-btn" class="btn" style="background: rgba(255,255,255,0.08); color: white;" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn primary-btn" data-i18n="save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content glass-panel" style="text-align: center; padding: 40px 30px;">
+            <div style="font-size: 3.5rem; color: var(--success); margin-bottom: 20px;">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="success-modal-title" style="font-family: 'Outfit'; font-weight: 800; margin-bottom: 12px; font-size: 1.4rem;">Order Placed!</h3>
+            <p id="success-modal-message" style="color: var(--text-muted); font-size: 1rem; line-height: 1.5; margin-bottom: 25px;"></p>
+            <button type="button" id="close-success-modal-btn" class="btn primary-btn" style="width: auto; padding: 10px 30px; font-size: 1rem; border-radius: 12px; display: inline-block; margin: 0 auto;" data-i18n="close">Close</button>
+        </div>
+    </div>
+
+    <!-- Owner Profile Modal -->
+    <div id="owner-profile-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h3 data-i18n="profile_details">Profile Details</h3>
+            <form id="owner-profile-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="owner-profile-username" disabled style="opacity: 0.7; background: rgba(0,0,0,0.15);">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-key"></i>
+                    <input type="text" id="owner-profile-key" disabled style="opacity: 0.7; background: rgba(0,0,0,0.15);">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="owner-profile-password" placeholder="Password" data-i18n-placeholder="password" required>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button type="button" id="close-owner-profile-modal-btn" class="btn" style="background: rgba(255,255,255,0.08); color: white;" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn primary-btn" data-i18n="save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <span id="toast-message">Message</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
